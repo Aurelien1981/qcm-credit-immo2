@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen chronométré – Crédit immobilier</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #18212f;
+      --muted: #5d6b82;
+      --accent: #0f62fe;
+      --accent-2: #e8f0ff;
+      --success: #1f8f4e;
+      --danger: #c62828;
+      --warning: #b26a00;
+      --border: #d9e2f0;
+      --shadow: 0 12px 30px rgba(15, 36, 77, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f6f9ff 0%, #eef3fb 100%);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero, .panel, .question-card, .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .cover {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at top right, #e8f1ff 0%, #ffffff 40%, #f5f8fe 100%);
+    }
+
+    .cover-top, .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: white;
+      background: linear-gradient(135deg, #0f62fe, #0a3c98);
+      box-shadow: 0 10px 22px rgba(15, 98, 254, 0.25);
+    }
+
+    .cover-kicker {
+      color: var(--accent);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+
+    .cover-brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .cover-body {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .cover-card {
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.92);
+      box-shadow: var(--shadow);
+    }
+
+    .cover-actions {
+      margin-top: 8px;
+    }
+
+    .top-action {
+      min-width: 190px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .no-print {}
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 20px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .meta {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .meta-item {
+      padding: 14px;
+      border-radius: 14px;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .warning { color: var(--warning); }
+    .danger { color: var(--danger); }
+
+    .progress-wrap { margin: 18px 0 10px; }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #edf2fb;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #7aa7ff);
+      transition: width 0.2s ease;
+    }
+
+    .progress-text {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.06s ease, opacity 0.2s ease;
+    }
+
+    button:hover { opacity: 0.96; }
+    button:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #eef4ff;
+      color: var(--accent);
+      border: 1px solid #cfe0ff;
+    }
+
+    .question-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .question-card {
+      padding: 22px;
+    }
+
+    .question-card h3 {
+      margin: 0 0 16px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fbfdff;
+      cursor: pointer;
+    }
+
+    .option input {
+      margin-top: 2px;
+      transform: scale(1.15);
+      accent-color: var(--accent);
+    }
+
+    .option.correct {
+      border-color: #8ad1a6;
+      background: #edf9f1;
+    }
+
+    .option.incorrect {
+      border-color: #f1a3a3;
+      background: #fff1f1;
+    }
+
+    .question-card.unanswered {
+      border-color: #f0c36d;
+    }
+
+    .result-card {
+      padding: 24px;
+      margin-top: 22px;
+      display: none;
+    }
+
+    .score {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin: 8px 0 4px;
+    }
+
+    .grade {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #eef7ff;
+      color: #124ea8;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fbfdff;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-top: 4px;
+    }
+
+    .legend {
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .cover-body {
+        grid-template-columns: 1fr;
+      }
+
+      .cover-top, .header-row {
+        flex-direction: column;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        position: static;
+      }
+
+      .result-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .logo-mark {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+      }
+
+      .top-action {
+        min-width: 100%;
+      }
+
+      .container { padding: 16px; }
+      h1 { font-size: 1.6rem; }
+      .result-stats { grid-template-columns: 1fr; }
+    }
+  
+    @media print {
+      body {
+        background: white;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .no-print,
+      .panel,
+      #coverPage,
+      #examHeader .header-actions {
+        display: none !important;
+      }
+
+      #examHeader,
+      #examLayout,
+      #resultCard {
+        display: block !important;
+      }
+
+      .grid {
+        display: block;
+      }
+
+      .hero,
+      .question-card,
+      .result-card {
+        box-shadow: none;
+        border: 1px solid #d9d9d9;
+        border-radius: 0;
+        margin-bottom: 12px;
+        page-break-inside: avoid;
+      }
+
+      .question-card,
+      .result-card {
+        break-inside: avoid;
+      }
+
+      button {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="cover hero" id="coverPage">
+      <div class="cover-top">
+        <div class="logo-wrap">
+          <div class="logo-mark">CI</div>
+          <div>
+            <div class="cover-kicker">Examen premium</div>
+            <div class="cover-brand">Crédit Immobilier – Particuliers</div>
+          </div>
+        </div>
+        <button id="fullscreenBtn" class="btn-secondary top-action" type="button">Mode plein écran</button>
+      </div>
+
+      <div class="cover-body">
+        <div>
+          <h1>Examen chronométré d’excellence</h1>
+          <p class="subtitle">
+            Épreuve technique de haut niveau destinée aux courtiers, mandataires, analystes crédits et conseillers en financement immobilier.
+            Cette version premium comprend une page de garde, un mode plein écran et une mise en page optimisée pour l’impression PDF.
+          </p>
+        </div>
+
+        <div class="cover-card">
+          <div class="meta">
+            <div class="meta-item">
+              <span class="meta-label">Nombre de questions</span>
+              <div class="meta-value">50 QCM</div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Durée</span>
+              <div class="meta-value">60 minutes</div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Notation</span>
+              <div class="meta-value">/50 et /100</div>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Niveau</span>
+              <div class="meta-value">Expert / Courtage premium</div>
+            </div>
+          </div>
+
+          <div class="actions cover-actions">
+            <button id="startExamBtn" class="btn-primary" type="button">Démarrer l’examen</button>
+            <button id="printBtnCover" class="btn-secondary" type="button">Exporter en PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero" id="examHeader" style="display:none;">
+      <div class="header-row">
+        <div>
+          <div class="cover-kicker">Session en cours</div>
+          <h1>Examen chronométré – Crédit immobilier pour les particuliers</h1>
+          <p class="subtitle">
+            Niveau expert, pensé pour un public de courtiers, conseillers en financement et analystes bancaires.
+            L’examen comprend 50 questions à choix unique. Barème : <strong>1 point par bonne réponse</strong>, soit une note finale sur 50 et sur 100.
+          </p>
+        </div>
+        <div class="header-actions no-print">
+          <button id="printBtnTop" class="btn-secondary" type="button">Exporter en PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid" id="examLayout" style="display:none;">
+      <aside class="panel no-print">
+        <div class="meta">
+          <div class="meta-item">
+            <span class="meta-label">Durée</span>
+            <div class="meta-value">60 minutes</div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Temps restant</span>
+            <div id="timer" class="timer">60:00</div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Questions répondues</span>
+            <div id="answeredCount" class="meta-value">0 / 50</div>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Barème</span>
+            <div class="meta-value">50 points</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div id="progressText" class="progress-text">Progression : 0%</div>
+        </div>
+
+        <div class="actions">
+          <button id="submitBtn" class="btn-primary" type="button">Terminer l’examen</button>
+          <button id="resetBtn" class="btn-secondary" type="button">Réinitialiser</button>
+        </div>
+
+        <p class="footer-note">
+          Conseil d’usage : réalisez l’épreuve sans support externe pour obtenir une évaluation fidèle de votre niveau technique.
+        </p>
+      </aside>
+
+      <main>
+        <div id="questionList" class="question-list"></div>
+
+        <section id="resultCard" class="result-card print-section">
+          <div class="badge">Résultats</div>
+          <h2 style="margin:0;">Évaluation finale</h2>
+          <div id="scoreText" class="score">0 / 50</div>
+          <div id="scorePercent" style="font-size:1.1rem; font-weight:700;"></div>
+          <div id="grade" class="grade"></div>
+
+          <div class="result-stats">
+            <div class="stat"><span>Bonnes réponses</span><strong id="goodAnswers">0</strong></div>
+            <div class="stat"><span>Erreurs</span><strong id="wrongAnswers">0</strong></div>
+            <div class="stat"><span>Non répondues</span><strong id="blankAnswers">0</strong></div>
+            <div class="stat"><span>Temps utilisé</span><strong id="usedTime">00:00</strong></div>
+          </div>
+
+          <p class="legend" id="legendText"></p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const examDurationSeconds = 60 * 60;
+    let remainingSeconds = examDurationSeconds;
+    let timerId = null;
+    let examFinished = false;
+    let examStarted = false;
+
+    const questions = [
+      { category: 'Fondamentaux', text: 'Le TAEG inclut :', options: ['Le taux nominal uniquement', 'Le coût total du crédit hors assurance', 'Tous les frais obligatoires liés au crédit', 'Les intérêts uniquement'], answer: 2 },
+      { category: 'Fondamentaux', text: 'Le taux d’usure est fixé par :', options: ['La BCE', 'Les banques', 'La Banque de France', 'L’AMF'], answer: 2 },
+      { category: 'Fondamentaux', text: 'Le capital restant dû correspond :', options: ['Au montant total emprunté', 'Au capital restant à rembourser à une date donnée', 'Aux intérêts restants', 'Au montant des mensualités'], answer: 1 },
+      { category: 'Fondamentaux', text: 'Un prêt amortissable implique :', options: ['Remboursement des intérêts seuls', 'Remboursement du capital en fin de prêt', 'Remboursement progressif du capital', 'Aucun remboursement du capital'], answer: 2 },
+      { category: 'Fondamentaux', text: 'Le différé total signifie :', options: ['Paiement des intérêts uniquement', 'Aucune mensualité', 'Paiement du capital uniquement', 'Remboursement anticipé'], answer: 1 },
+      { category: 'Analyse financière', text: 'Le taux d’endettement maximal recommandé est :', options: ['25 %', '33 %', '35 %', '40 %'], answer: 2 },
+      { category: 'Analyse financière', text: 'Le reste à vivre correspond :', options: ['Au revenu brut', 'Aux charges fixes', 'Au revenu disponible après charges', 'Aux intérêts'], answer: 2 },
+      { category: 'Analyse financière', text: 'Un saut de charge correspond :', options: ['Une baisse de mensualité', 'Une différence entre loyer et mensualité', 'Une augmentation de taux', 'Une pénalité'], answer: 1 },
+      { category: 'Analyse financière', text: 'Le scoring bancaire sert à :', options: ['Calculer les intérêts', 'Évaluer le risque emprunteur', 'Fixer le taux d’usure', 'Calculer la mensualité'], answer: 1 },
+      { category: 'Analyse financière', text: 'Le HCSF impose :', options: ['Les taux', 'Les règles d’octroi', 'Les assurances', 'Les frais de dossier'], answer: 1 },
+      { category: 'Types de prêts', text: 'Le PTZ est :', options: ['Un prêt commercial', 'Un prêt à taux variable', 'Un prêt aidé sans intérêt', 'Un prêt relais'], answer: 2 },
+      { category: 'Types de prêts', text: 'Le prêt relais sert à :', options: ['Acheter un bien sans apport', 'Financer en attendant une vente', 'Réduire le taux', 'Augmenter la durée'], answer: 1 },
+      { category: 'Types de prêts', text: 'Un prêt in fine implique :', options: ['Amortissement classique', 'Remboursement du capital à la fin', 'Mensualités fixes', 'Pas d’intérêts'], answer: 1 },
+      { category: 'Types de prêts', text: 'Le prêt modulable permet :', options: ['Modifier les garanties', 'Modifier les mensualités', 'Modifier le taux', 'Modifier le capital'], answer: 1 },
+      { category: 'Types de prêts', text: 'Le prêt conventionné donne accès :', options: ['À des taux plus faibles', 'Aux APL', 'À une exonération fiscale', 'À un différé automatique'], answer: 1 },
+      { category: 'Taux et calculs', text: 'Le taux nominal sert à :', options: ['Calculer le coût total', 'Calculer les intérêts', 'Calculer l’assurance', 'Calculer le TAEG'], answer: 1 },
+      { category: 'Taux et calculs', text: 'Un taux fixe signifie :', options: ['Taux modifiable', 'Taux constant', 'Taux indexé', 'Taux variable'], answer: 1 },
+      { category: 'Taux et calculs', text: 'Un taux variable capé :', options: ['N’a pas de limite', 'Est plafonné', 'Est fixe', 'Est interdit'], answer: 1 },
+      { category: 'Taux et calculs', text: 'L’amortissement constant signifie :', options: ['Mensualité constante', 'Capital constant remboursé', 'Intérêts constants', 'Durée variable'], answer: 1 },
+      { category: 'Taux et calculs', text: 'Les intérêts sont calculés sur :', options: ['Le capital initial', 'Le capital restant dû', 'Le revenu', 'Le TAEG'], answer: 1 },
+      { category: 'Assurance emprunteur', text: 'L’assurance couvre :', options: ['Les frais bancaires', 'Les risques décès, invalidité', 'Les intérêts', 'Le capital uniquement'], answer: 1 },
+      { category: 'Assurance emprunteur', text: 'La quotité représente :', options: ['Le taux d’intérêt', 'La part assurée', 'La durée', 'Le capital'], answer: 1 },
+      { category: 'Assurance emprunteur', text: 'La loi Lemoine permet :', options: ['Résiliation annuelle', 'Résiliation à tout moment', 'Suppression assurance', 'Taux fixe'], answer: 1 },
+      { category: 'Assurance emprunteur', text: 'Une quotité de 200 % signifie :', options: ['Double assurance', 'Couverture totale sur deux têtes', 'Assurance inutile', 'Surcoût interdit'], answer: 1 },
+      { category: 'Assurance emprunteur', text: 'La délégation d’assurance :', options: ['Est interdite', 'Permet de choisir un autre assureur', 'Est obligatoire', 'Augmente le taux'], answer: 1 },
+      { category: 'Garanties', text: 'L’hypothèque est :', options: ['Une assurance', 'Une garantie réelle', 'Une mensualité', 'Une taxe'], answer: 1 },
+      { category: 'Garanties', text: 'Le cautionnement :', options: ['Est une garantie bancaire', 'Est une taxe', 'Est obligatoire', 'Est une assurance'], answer: 0 },
+      { category: 'Garanties', text: 'La mainlevée concerne :', options: ['L’assurance', 'La levée d’une garantie', 'Le taux', 'Les frais'], answer: 1 },
+      { category: 'Garanties', text: 'Une hypothèque légale spéciale :', options: ['Est facultative', 'Est liée à l’État', 'Est imposée', 'Est une assurance'], answer: 1 },
+      { category: 'Garanties', text: 'Le privilège de prêteur de deniers (PPD) :', options: ['Est une assurance', 'Est une garantie moins coûteuse', 'Est obligatoire', 'Est interdit'], answer: 1 },
+      { category: 'Frais et coûts', text: 'Les frais de notaire incluent :', options: ['Uniquement la rémunération', 'Taxes + débours + émoluments', 'Les intérêts', 'L’assurance'], answer: 1 },
+      { category: 'Frais et coûts', text: 'Les IRA sont :', options: ['Des frais de dossier', 'Des pénalités de remboursement anticipé', 'Des intérêts', 'Des assurances'], answer: 1 },
+      { category: 'Frais et coûts', text: 'Le coût total du crédit inclut :', options: ['Capital uniquement', 'Intérêts + frais', 'Assurance uniquement', 'Taux nominal'], answer: 1 },
+      { category: 'Frais et coûts', text: 'Les frais de dossier :', options: ['Sont toujours gratuits', 'Sont négociables', 'Sont fixes', 'Sont illégaux'], answer: 1 },
+      { category: 'Frais et coûts', text: 'Les frais de garantie dépendent :', options: ['Du revenu', 'Du type de garantie', 'Du taux', 'De la durée'], answer: 1 },
+      { category: 'Montage et stratégie', text: 'L’apport personnel sert à :', options: ['Réduire les mensualités uniquement', 'Couvrir les frais et rassurer la banque', 'Augmenter le taux', 'Supprimer l’assurance'], answer: 1 },
+      { category: 'Montage et stratégie', text: 'Un bon dossier bancaire inclut :', options: ['Revenus instables', 'Épargne régulière', 'Découverts fréquents', 'Absence d’apport'], answer: 1 },
+      { category: 'Montage et stratégie', text: 'Le différé partiel :', options: ['Aucun paiement', 'Paiement des intérêts seuls', 'Paiement du capital', 'Remboursement anticipé'], answer: 1 },
+      { category: 'Montage et stratégie', text: 'La durée longue :', options: ['Réduit le coût total', 'Augmente le coût total', 'Supprime les intérêts', 'Réduit le capital'], answer: 1 },
+      { category: 'Montage et stratégie', text: 'Le lissage de prêt sert à :', options: ['Augmenter le taux', 'Harmoniser les mensualités', 'Supprimer un prêt', 'Réduire l’assurance'], answer: 1 },
+      { category: 'Réglementation', text: 'Le délai de réflexion est :', options: ['5 jours', '10 jours', '15 jours', '20 jours'], answer: 1 },
+      { category: 'Réglementation', text: 'L’offre de prêt est valable :', options: ['10 jours', '30 jours minimum', '1 an', '48h'], answer: 1 },
+      { category: 'Réglementation', text: 'Le droit de rétractation :', options: ['N’existe pas', 'Existe avant signature', 'Existe après signature', 'Est facultatif'], answer: 1 },
+      { category: 'Réglementation', text: 'La FISE est :', options: ['Un contrat', 'Une fiche d’information standardisée', 'Une assurance', 'Un taux'], answer: 1 },
+      { category: 'Réglementation', text: 'Le TAEG doit être :', options: ['Optionnel', 'Obligatoire', 'Facultatif', 'Variable'], answer: 1 },
+      { category: 'Cas pratiques', text: 'Un client sans apport :', options: ['Refus automatique', 'Acceptation possible sous conditions', 'Taux nul', 'Assurance obligatoire'], answer: 1 },
+      { category: 'Cas pratiques', text: 'Un investisseur locatif :', options: ['N’est pas financé', 'Peut être financé avec analyse des loyers', 'Doit payer cash', 'N’a pas d’assurance'], answer: 1 },
+      { category: 'Cas pratiques', text: 'Le ratio LTV correspond :', options: ['Revenus / charges', 'Montant prêt / valeur du bien', 'Intérêts / capital', 'Assurance / taux'], answer: 1 },
+      { category: 'Cas pratiques', text: 'Une renégociation de crédit vise :', options: ['Augmenter le coût', 'Réduire le taux', 'Augmenter la durée', 'Supprimer l’assurance'], answer: 1 },
+      { category: 'Cas pratiques', text: 'Le rachat de crédit permet :', options: ['Fusionner plusieurs crédits', 'Augmenter les mensualités', 'Supprimer les intérêts', 'Modifier le notaire'], answer: 0 }
+    ];
+
+    const coverPage = document.getElementById('coverPage');
+    const examHeader = document.getElementById('examHeader');
+    const examLayout = document.getElementById('examLayout');
+    const questionList = document.getElementById('questionList');
+    const timerEl = document.getElementById('timer');
+    const answeredCountEl = document.getElementById('answeredCount');
+    const progressFillEl = document.getElementById('progressFill');
+    const progressTextEl = document.getElementById('progressText');
+    const resultCard = document.getElementById('resultCard');
+    const submitBtn = document.getElementById('submitBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const startExamBtn = document.getElementById('startExamBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const printBtnCover = document.getElementById('printBtnCover');
+    const printBtnTop = document.getElementById('printBtnTop');
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function getGrade(percent) {
+      if (percent >= 90) return 'Excellent – niveau élite';
+      if (percent >= 80) return 'Très bon niveau – professionnel confirmé';
+      if (percent >= 70) return 'Bon niveau – opérationnel';
+      if (percent >= 60) return 'Niveau correct – à consolider';
+      if (percent >= 50) return 'Niveau moyen – lacunes techniques';
+      return 'Insuffisant – révision approfondie recommandée';
+    }
+
+    function renderQuestions() {
+      questionList.innerHTML = '';
+      questions.forEach((q, index) => {
+        const card = document.createElement('section');
+        card.className = 'question-card print-section';
+        card.dataset.index = index;
+
+        const optionsHtml = q.options.map((option, optIndex) => `
+          <label class="option">
+            <input type="radio" name="q${index}" value="${optIndex}" />
+            <span><strong>${String.fromCharCode(65 + optIndex)}.</strong> ${option}</span>
+          </label>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="badge">Question ${index + 1} • ${q.category}</div>
+          <h3>${q.text}</h3>
+          <div class="options">${optionsHtml}</div>
+        `;
+
+        questionList.appendChild(card);
+      });
+
+      questionList.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.addEventListener('change', updateProgress);
+      });
+    }
+
+    function updateProgress() {
+      const answered = questions.filter((_, i) => document.querySelector(`input[name="q${i}"]:checked`)).length;
+      const percent = Math.round((answered / questions.length) * 100);
+      answeredCountEl.textContent = `${answered} / ${questions.length}`;
+      progressFillEl.style.width = `${percent}%`;
+      progressTextEl.textContent = `Progression : ${percent}%`;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerEl.textContent = formatTime(remainingSeconds);
+      timerEl.classList.remove('warning', 'danger');
+
+      timerId = setInterval(() => {
+        remainingSeconds--;
+        timerEl.textContent = formatTime(remainingSeconds);
+
+        if (remainingSeconds <= 900) timerEl.classList.add('warning');
+        if (remainingSeconds <= 300) {
+          timerEl.classList.remove('warning');
+          timerEl.classList.add('danger');
+        }
+
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          timerEl.textContent = formatTime(remainingSeconds);
+          clearInterval(timerId);
+          finishExam(true);
+        }
+      }, 1000);
+    }
+
+    function finishExam(autoSubmit = false) {
+      if (examFinished || !examStarted) return;
+      examFinished = true;
+      clearInterval(timerId);
+
+      let score = 0;
+      let blanks = 0;
+
+      questions.forEach((q, index) => {
+        const card = document.querySelector(`.question-card[data-index="${index}"]`);
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const options = card.querySelectorAll('.option');
+
+        if (!selected) {
+          blanks++;
+          card.classList.add('unanswered');
+        } else if (Number(selected.value) === q.answer) {
+          score++;
+        }
+
+        options.forEach((optEl, optIndex) => {
+          const input = optEl.querySelector('input');
+          input.disabled = true;
+          if (optIndex === q.answer) {
+            optEl.classList.add('correct');
+          }
+          if (selected && Number(selected.value) === optIndex && optIndex !== q.answer) {
+            optEl.classList.add('incorrect');
+          }
+        });
+      });
+
+      const wrong = questions.length - score - blanks;
+      const percent = Math.round((score / questions.length) * 100);
+      const used = examDurationSeconds - remainingSeconds;
+
+      document.getElementById('scoreText').textContent = `${score} / ${questions.length}`;
+      document.getElementById('scorePercent').textContent = `Note : ${percent} / 100`;
+      document.getElementById('grade').textContent = getGrade(percent);
+      document.getElementById('goodAnswers').textContent = score;
+      document.getElementById('wrongAnswers').textContent = wrong;
+      document.getElementById('blankAnswers').textContent = blanks;
+      document.getElementById('usedTime').textContent = formatTime(used);
+      document.getElementById('legendText').textContent = autoSubmit
+        ? 'Temps écoulé : l’examen a été soumis automatiquement. Les bonnes réponses sont affichées en vert, les réponses erronées en rouge.'
+        : 'Examen terminé. Les bonnes réponses sont affichées en vert, les réponses erronées en rouge. Les questions sans réponse sont signalées.';
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Examen terminé';
+      resultCard.style.display = 'block';
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showExam() {
+      coverPage.style.display = 'none';
+      examHeader.style.display = 'block';
+      examLayout.style.display = 'grid';
+    }
+
+    function startExam() {
+      if (examStarted) return;
+      examStarted = true;
+      showExam();
+      renderQuestions();
+      updateProgress();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetExam() {
+      examFinished = false;
+      examStarted = true;
+      remainingSeconds = examDurationSeconds;
+      resultCard.style.display = 'none';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Terminer l’examen';
+      showExam();
+      renderQuestions();
+      updateProgress();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    function printExam() {
+      window.print();
+    }
+
+    startExamBtn.addEventListener('click', startExam);
+    submitBtn.addEventListener('click', () => finishExam(false));
+    resetBtn.addEventListener('click', resetExam);
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    printBtnCover.addEventListener('click', printExam);
+    printBtnTop.addEventListener('click', printExam);
+
+    document.addEventListener('fullscreenchange', () => {
+      fullscreenBtn.textContent = document.fullscreenElement ? 'Quitter le plein écran' : 'Mode plein écran';
+    });
+  </script>
+</body>
+</html>
